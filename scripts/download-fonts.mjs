@@ -49,7 +49,7 @@ async function main() {
 
   // Generate @font-face CSS
   const cssLines = results.map(({ family, weight, fileName }) => {
-    const familyVar = weight === 400 ? `"${family}"` : `"${family}"`
+    const familyVar = `"${family}"`
     return `@font-face {
   font-family: ${familyVar};
   font-style: normal;

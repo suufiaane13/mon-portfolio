@@ -358,10 +358,15 @@ function ThemeGridModal<T extends string>({
       aria-modal="true"
       aria-label={title}
       onClick={onClose}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') onClose()
+      }}
     >
       <div
+        role="presentation"
         className="relative flex max-h-[80dvh] w-full max-w-2xl flex-col rounded-2xl border border-border bg-card shadow-2xl"
         onClick={(e) => e.stopPropagation()}
+        onKeyDown={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-border px-4 py-3 sm:px-5">
           <h3 className="font-display text-sm font-semibold tracking-wide">{title}</h3>
@@ -1252,12 +1257,20 @@ function ChessGamePlaying({
 
             {game.pendingPromotion && (
               <div
+                role="dialog"
+                aria-modal="true"
+                aria-label={t.chessGame.promote}
                 className="absolute inset-0 z-10 flex items-center justify-center bg-black/40 p-3 backdrop-blur-sm sm:p-4"
                 onClick={game.cancelPromotion}
+                onKeyDown={(event) => {
+                  if (event.key === 'Escape') game.cancelPromotion()
+                }}
               >
                 <div
+                  role="presentation"
                   className="rounded-2xl border border-border bg-card p-3 shadow-xl sm:p-4"
                   onClick={(event) => event.stopPropagation()}
+                  onKeyDown={(event) => event.stopPropagation()}
                 >
                   <p className="mb-3 text-center text-sm font-medium">{t.chessGame.promote}</p>
                   <div className="flex justify-center gap-2">
@@ -1849,10 +1862,15 @@ function ChessSetup({
             aria-modal="true"
             aria-label={t.chessGame.preview}
             onClick={() => setPreviewExpanded(false)}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape') setPreviewExpanded(false)
+            }}
           >
             <div
+              role="presentation"
               className="relative w-full max-w-[min(92vw,24rem,calc(100dvh-6rem))] rounded-2xl border border-border bg-card p-3 shadow-2xl sm:p-4 lg:max-w-[min(90vw,36rem,calc(100dvh-5rem))] lg:p-6"
               onClick={(event) => event.stopPropagation()}
+              onKeyDown={(event) => event.stopPropagation()}
             >
               <button
                 type="button"

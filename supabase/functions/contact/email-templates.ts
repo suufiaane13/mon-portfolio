@@ -245,9 +245,9 @@ export function buildOwnerEmail(params: {
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
       ${infoRow(isEn ? 'Name' : 'Nom', params.name)}
       ${infoRow('Email', params.email, true)}
-      ${infoRow(isEn ? 'Date' : 'Date', formatDate(params.locale))}
+      ${infoRow('Date', formatDate(params.locale))}
     </table>
-    ${messageBlock(isEn ? 'Message' : 'Message', params.message)}
+    ${messageBlock('Message', params.message)}
     ${ctaButton(replyHref, replyLabel)}
   `
 
@@ -256,7 +256,7 @@ export function buildOwnerEmail(params: {
     preheader: isEn
       ? `New message from ${params.name}`
       : `Nouveau message de ${params.name}`,
-    badge: isEn ? 'Portfolio · Contact' : 'Portfolio · Contact',
+    badge: 'Portfolio · Contact',
     title: isEn ? 'New message received' : 'Nouveau message reçu',
     body,
     footerNote: isEn
@@ -315,7 +315,7 @@ export function buildConfirmationEmail(params: {
     preheader: isEn
       ? `Thanks ${params.name} — your message was received.`
       : `Merci ${params.name} — votre message a bien été reçu.`,
-    badge: isEn ? 'Confirmation' : 'Confirmation',
+    badge: 'Confirmation',
     title: isEn ? 'Message received' : 'Message bien reçu',
     body,
     footerNote: isEn

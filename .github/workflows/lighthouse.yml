@@ -19,7 +19,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run build
+      - name: Install Lighthouse CI CLI
+        run: npm install --no-save --ignore-scripts @lhci/cli@0.14.0
       - name: Run Lighthouse CI
-        run: npx --yes @lhci/cli@0.14.x autorun
+        run: ./node_modules/.bin/lhci autorun

@@ -96,12 +96,11 @@ function normalizeWhitespaceAndPunctuation(text: string, locale: Locale): string
     .trim()
 }
 
-function expandCounts(text: string, locale: Locale): string {
-  const plusWord = locale === 'fr' ? 'plus' : 'plus'
+function expandCounts(text: string): string {
   return text
-    .replace(/(\d+)\+/g, `$1 ${plusWord}`)
+    .replace(/(\d+)\+/g, '$1 plus')
     .replace(/\btop[-\s]?(\d+)\b/gi, 'top $1')
-    .replace(/\bv(\d+)\b/gi, locale === 'fr' ? 'version $1' : 'version $1')
+    .replace(/\bv(\d+)\b/gi, 'version $1')
 }
 
 /** Spoken forms for portfolio years — Piper mangles bare "2025" / "2023–2025". */
@@ -226,7 +225,7 @@ export function prepareGuideSpeechText(raw: string, locale: Locale): string {
   // Years before dash/comma normalization (keeps 2023–2025 as a range)
   text = expandYears(text, locale)
   text = normalizeWhitespaceAndPunctuation(text, locale)
-  text = expandCounts(text, locale)
+  text = expandCounts(text)
   text = expandEmail(text, locale)
   text = expandPhone(text)
   text = expandPlusSigns(text, locale)

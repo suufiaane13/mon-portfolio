@@ -47,7 +47,7 @@ export function useAppReady() {
       setPhase('exiting')
     }
 
-    prepare()
+    void prepare()
 
     return () => {
       cancelled = true

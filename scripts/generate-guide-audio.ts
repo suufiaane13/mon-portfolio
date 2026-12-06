@@ -146,7 +146,11 @@ async function ensurePiper() {
   console.log('⬇️  Téléchargement Piper TTS (fallback)…')
   await downloadFile(PIPER_URL, zipPath)
   mkdirSync(piperDir, { recursive: true })
-  spawnSync('tar', ['-xf', zipPath, '-C', piperDir], { stdio: 'inherit' })
+  const tarBin =
+    process.platform === 'win32'
+      ? join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe')
+      : '/usr/bin/tar'
+  spawnSync(tarBin, ['-xf', zipPath, '-C', piperDir], { stdio: 'inherit' })
 }
 
 async function ensurePiperVoice(locale: Locale) {
@@ -467,8 +471,8 @@ async function main() {
     },
     files: manifestFiles,
     gemini: {
-      fr: [...geminiDone.fr].sort(),
-      en: [...geminiDone.en].sort(),
+      fr: [...geminiDone.fr].sort((a, b) => a.localeCompare(b)),
+      en: [...geminiDone.en].sort((a, b) => a.localeCompare(b)),
     },
   }
 

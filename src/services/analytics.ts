@@ -34,10 +34,15 @@ function getSessionId(): string {
 
   let sessionId = safeSessionGet(SESSION_KEY)
   if (!sessionId) {
-    sessionId =
-      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-        ? crypto.randomUUID()
-        : `${Date.now()}-${Math.random().toString(36).slice(2)}`
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+      sessionId = crypto.randomUUID()
+    } else if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+      const bytes = new Uint32Array(2)
+      crypto.getRandomValues(bytes)
+      sessionId = `${Date.now()}-${bytes[0].toString(36)}${bytes[1].toString(36)}`
+    } else {
+      sessionId = `${Date.now()}`
+    }
     safeSessionSet(SESSION_KEY, sessionId)
   }
 
