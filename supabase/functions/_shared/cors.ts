@@ -1,6 +1,6 @@
 const DEFAULT_ALLOWED_ORIGINS = [
+  'https://mon-portfolio-five-lovat.vercel.app',
   'https://suufiaane.vercel.app',
-  'https://mon-portfolio-suufiaane13.vercel.app',
   'https://suufiaane.netlify.app',
 ]
 
