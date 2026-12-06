@@ -1,329 +1,390 @@
-# Portfolio — Soufiane HAJJI
+<div align="center">
 
-Personal full-stack portfolio for a developer and UI/UX designer. Bilingual public site (French / English), integrated CMS, and Supabase backend, deployed as a static SPA on Netlify.
+<img src="./public/logo.png" alt="Soufiane HAJJI Logo" width="76" height="76" />
 
-| Layer | Stack |
-|-------|--------|
-| Frontend | React 19, TypeScript, Vite 8, Tailwind CSS v4, Framer Motion |
-| Backend | Supabase (PostgreSQL, Auth, Storage, Edge Functions) |
-| Email | Resend (via Edge Functions) |
-| Hosting | Netlify |
+# Soufiane HAJJI — Full-Stack Portfolio
+
+**Bilingual (FR / EN) Full-Stack Developer & UI/UX Designer Portfolio**  
+Built with **React 19**, **TypeScript 6**, **Vite 8**, **Tailwind CSS v4**, **Supabase**, and **Stockfish 18 WASM**.
+
+<p align="center">
+  <a href="https://github.com/suufiaane13/mon-portfolio/actions/workflows/ci.yml">
+    <img src="https://github.com/suufiaane13/mon-portfolio/actions/workflows/ci.yml/badge.svg" alt="CI Status" />
+  </a>
+  <a href="https://github.com/suufiaane13/mon-portfolio/actions/workflows/security-scan.yml">
+    <img src="https://github.com/suufiaane13/mon-portfolio/actions/workflows/security-scan.yml/badge.svg" alt="Security Scan" />
+  </a>
+  <a href="https://github.com/suufiaane13/mon-portfolio/actions/workflows/lighthouse.yml">
+    <img src="https://github.com/suufiaane13/mon-portfolio/actions/workflows/lighthouse.yml/badge.svg" alt="Lighthouse CI" />
+  </a>
+  <a href="https://suufiaane.netlify.app">
+    <img src="https://img.shields.io/badge/Live_Demo-suufiaane.netlify.app-7c5cff?style=flat&logo=netlify&logoColor=white" alt="Live Demo" />
+  </a>
+  <img src="https://img.shields.io/badge/TypeScript-6.0-3178C6?style=flat&logo=typescript&logoColor=white" alt="TypeScript 6" />
+  <img src="https://img.shields.io/badge/React-19-149ECA?style=flat&logo=react&logoColor=white" alt="React 19" />
+  <img src="https://img.shields.io/badge/Supabase-Postgres_17-3ECF8E?style=flat&logo=supabase&logoColor=white" alt="Supabase" />
+</p>
+
+<p align="center">
+  <a href="https://suufiaane.netlify.app"><strong>Live Demo</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#architecture">Architecture</a>
+  &nbsp;·&nbsp;
+  <a href="#features">Features</a>
+  &nbsp;·&nbsp;
+  <a href="#chess-engine--interactive-lab">Chess Engine</a>
+  &nbsp;·&nbsp;
+  <a href="#security--quality-engineering">Security & CI</a>
+  &nbsp;·&nbsp;
+  <a href="#quick-start">Quick Start</a>
+</p>
+
+<br />
+
+<img src="./public/og-card.png" alt="Portfolio Preview Banner" width="840" />
+
+</div>
 
 ---
 
-## Overview
+## Highlights at a Glance
 
-The application pairs a polished public experience (responsive layout, dark mode, motion) with an admin CMS to manage profile, projects, skills, and career content without editing source code.
+| Pillar | Implementation |
+| :--- | :--- |
+| **Frontend SPA** | React 19, TypeScript 6, Vite 8, Tailwind CSS v4, Framer Motion, zero-FOUC theme bootstrap |
+| **Backend & CMS** | Supabase PostgreSQL 17, strict Row-Level Security (RLS), Storage buckets, 6 Deno Edge Functions |
+| **Interactive Lab** | Stockfish 18 WASM Chess (4 bots + custom PGN opening book + post-game analysis), Memory Game, Voice Guide |
+| **Security & QA** | 38 Vitest unit tests, 25 Playwright E2E + Axe WCAG checks, Gitleaks, Knip, Lighthouse CI, OWASP ZAP |
 
-Content is stored in PostgreSQL (Supabase). If Supabase is unreachable, a static fallback (`src/data/` + i18n) keeps the site available.
+---
+
+## Architecture
+
+The application pairs a fast, bilingual public SPA with a protected **Admin CMS** (`/admin`) backed by **Supabase**. If the backend is ever unreachable, a typed static snapshot (`src/data/` + `src/i18n/`) guarantees zero downtime for visitors.
 
 ```mermaid
 flowchart TB
-  subgraph public [Public site]
-    Home[Home sections]
-    Game[Memory game /game]
-    Guide[Portfolio guide]
+  subgraph Client["Public SPA · Netlify Edge CDN"]
+    Home["Portfolio Sections (FR / EN)"]
+    Chess["Chess vs Stockfish 18 WASM"]
+    Memory["Memory Game"]
+    Guide["Voice Guide (WAV + Web Speech)"]
   end
 
-  subgraph admin [Admin /admin]
-    CMS[Content CMS]
-    Inbox[Contact messages]
-    Ops[Analytics and scores]
+  subgraph Admin["Protected Admin CMS (/admin)"]
+    CMS["Content Editor (Projects, Skills, CV)"]
+    Inbox["Contact Inbox & Newsletter"]
+    Analytics["Analytics & Leaderboards"]
+    TTS["Voice Guide TTS Studio"]
   end
 
-  subgraph supabase [Supabase]
-    DB[(PostgreSQL + RLS)]
-    Storage[Storage bucket]
-    Edge[Edge Functions]
+  subgraph Supabase["Supabase Cloud (eu-west-1)"]
+    Auth["Supabase Auth · role = admin"]
+    DB[("PostgreSQL 17 + RLS + Column Grants")]
+    Storage["Storage Buckets (portfolio · guide-audio)"]
+    Edge["6 Hardened Deno Edge Functions"]
+  end
+
+  subgraph External["Integrations & Observability"]
+    Resend["Resend Transactional Email"]
+    Gemini["Google Gemini TTS API"]
+    Sentry["Sentry Error & Perf Monitoring"]
   end
 
   Home --> DB
-  Game --> Edge
-  Guide --> Home
+  Guide --> Storage
+  Chess --> Edge
+  Memory --> Edge
+  Home --> Edge
+
+  Admin --> Auth
   CMS --> DB
   CMS --> Storage
   Inbox --> DB
+  Analytics --> DB
+  TTS --> Edge
+
   Edge --> DB
-  Edge --> Resend[Resend]
+  Edge --> Resend
+  Edge --> Gemini
+  Edge --> Storage
+  Client -.-> Sentry
 ```
 
 ---
 
 ## Features
 
-### Public site
+### Public Portfolio
+| Module | Highlights |
+| :--- | :--- |
+| **Bilingual i18n (FR / EN)** | Instant locale toggle syncing both UI copy and PostgreSQL i18n views (`v_*_i18n`) |
+| **Zero-FOUC Theme** | Dark / Light mode initialized synchronously via `public/theme-init.js` |
+| **Dynamic Projects** | Tag filtering, accessible modal dialog with focus trap, live demo & GitHub links |
+| **Contact & Newsletter** | Zod + React Hook Form validation, honeypot, rate-limited Edge Functions, Resend HTML emails |
+| **Voice Portfolio Guide** | Client-side interactive guide (zero LLM runtime cost) with pre-generated WAV narration & Web Speech fallback |
+| **Analytics** | Privacy-friendly event tracking (`track-event`) with IP hashing + optional Plausible integration |
 
-| Feature | Description |
-|---------|-------------|
-| Sections | Hero, About, Skills, Experience, Education, Projects, Interests, Languages, Contact |
-| i18n | French / English — CMS entity copy + UI strings |
-| Theme | Dark / light with language transition |
-| Projects | Tag filters, detail dialog, demo and GitHub links |
-| Contact | Form → Edge Function → Resend email |
-| Newsletter | Subscription from the Contact section |
-| Memory game | `/game` with leaderboard and local personal best |
-| Portfolio guide | Client-side menu assistant (no LLM API), CMS-backed answers, optional Piper TTS |
-| Analytics | Custom events (page, section, project, contact, game, guide) + optional Plausible |
-
-### Admin (`/admin`)
-
-| Module | Route | Purpose |
-|--------|-------|---------|
-| Dashboard | `/admin` | Overview metrics |
-| Content CMS | `/admin/content/*` | Profile, projects, skills, experience, education |
-| Messages | `/admin/messages` | Contact inbox, status, delete |
-| Analytics | `/admin/analytics` | Event log and activity chart |
-| Game scores | `/admin/scores` | Leaderboard moderation |
-| Newsletter | `/admin/newsletter` | Subscriber list |
-
-CMS capabilities:
-
-- Bilingual FR/EN fields per entity
-- Supabase Storage uploads (avatar, logo, CV, project images — bucket `portfolio`)
-- Publish / draft toggle and basic validation (slugs, URLs)
-- CRUD for projects, social links, interests, spoken languages
-
-Admin auth uses Supabase Auth with `app_metadata.role = "admin"`. Password recovery: `/forgot-password` → `/reset-password`.
+### Admin CMS (`/admin`)
+| Route | Capabilities |
+| :--- | :--- |
+| `/admin` | Live KPI dashboard (messages, games, subscribers, analytics) |
+| `/admin/content/*` | Full FR/EN CRUD for profile, projects, skills, experience, education, social links & Storage uploads |
+| `/admin/messages` | Contact inbox with read/archived status management and deletion |
+| `/admin/analytics` | Traffic breakdown, top interactions, and time-series activity charts |
+| `/admin/scores` | Moderation for Memory and Chess leaderboards |
+| `/admin/newsletter` | Subscriber management and export |
+| `/admin/guide` | Script editor + on-demand Gemini TTS audio generation to Supabase Storage |
 
 ---
 
-## Prerequisites
+## Chess Engine & Interactive Lab
 
-- Node.js 20+
-- Supabase project (Auth, Database, Storage, Edge Functions)
-- Resend account (contact email delivery)
-- Netlify (or any static host with environment variables)
+The `/games` hub features a full-featured **Chess** experience running **Stockfish 18 Lite (WebAssembly)** in a dedicated Web Worker, keeping the UI at 60 FPS even during deep search and post-game analysis.
+
+- **4 Playable Opponents**: Beginner, Intermediate, Expert, and **Soufiane Bot** — powered by a custom 4-field FEN opening book generated from real games (`scripts/build-soufiane-book.mjs`).
+- **Tactile Board UX**: Synchronous Pointer Capture drag & drop, click-to-move, legal move hints, premoves, keyboard shortcuts, promotion modal, sound effects, and board orientation flip.
+- **Post-Game Review**: Evaluates every ply with move quality badges (`brilliant`, `great`, `best`, `good`, `inaccuracy`, `mistake`, `blunder`), opening detection, and server-validated leaderboard submission.
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Player
+  participant UI as ChessBoard / useChessGame
+  participant Book as Soufiane Opening Book
+  participant SF as Stockfish 18 WASM Worker
+  participant API as Edge Function (submit-chess-game)
+
+  Player->>UI: Plays move (Drag & Drop or Click)
+  UI->>UI: Validate via chess.js & detect opening
+  alt Bot = Soufiane & position in book
+    UI->>Book: Lookup normalized 4-field FEN
+    Book-->>UI: Weighted move (safety-checked)
+  else Engine search
+    UI->>SF: position fen + go depth / movetime
+    SF-->>UI: bestmove + centipawn / mate score
+  end
+  UI-->>Player: Animate move + update eval bar
+  Note over Player,SF: On Checkmate / Draw / Resign
+  UI->>SF: Run post-game move quality analysis
+  Player->>API: Submit game record (UCI + SAN + metadata)
+  API-->>Player: Validated rank & leaderboard update
+```
 
 ---
 
-## Local setup
+## Security & Quality Engineering
+
+Security is enforced at every layer — CDN headers, database permissions, Edge Functions, and automated CI pipelines.
+
+| Layer | Controls Implemented |
+| :--- | :--- |
+| **HTTP Headers (`netlify.toml`)** | Strict CSP (`wasm-unsafe-eval`, no inline scripts), HSTS (`preload`), `X-Frame-Options: DENY`, `COOP`/`CORP: same-origin`, `nosniff` |
+| **Database (`PostgreSQL 17`)** | RLS enabled on every table, `public.is_admin()` with `SECURITY INVOKER` + locked `search_path`, column-level `REVOKE/GRANT` hiding `ip_hash` from `anon` (**0 Supabase Security Advisor warnings**) |
+| **Edge Functions (Deno)** | Shared `_shared/cors.ts` origin allowlist, `cf-connecting-ip` / `x-real-ip` rate limiting, SHA-256 salted IP hashing, honeypots, path-traversal regex guard on `guide-tts`, admin JWT role verification |
+| **Observability** | Sentry SDK with hidden source maps upload in production builds |
+
+### Automated CI/CD Pipeline
+
+```mermaid
+flowchart LR
+  Push["Push / PR to main"] --> CI1["npm audit · ESLint · Knip"]
+  CI1 --> CI2["Vitest (38 unit tests)"]
+  CI2 --> CI3["tsc -b & vite build"]
+  CI3 --> E2E["Playwright E2E + Axe WCAG (25 tests)"]
+  Push --> Leaks["Gitleaks Secret Scan"]
+  Push -.->|Weekly / Manual| ZAP["OWASP ZAP Baseline"]
+  Push -.->|Deploy| LH["Lighthouse CI"]
+  Cron["2x / Week Cron"] --> KeepAlive["Supabase Keep-Alive Ping"]
+```
+
+---
+
+## Tech Stack
+
+<p>
+  <img src="https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript_6-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 6" />
+  <img src="https://img.shields.io/badge/Vite_8-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS_v4-0F172A?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8" alt="Tailwind CSS v4" />
+  <img src="https://img.shields.io/badge/Framer_Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white" alt="Framer Motion" />
+</p>
+<p>
+  <img src="https://img.shields.io/badge/Supabase-1C1C1C?style=for-the-badge&logo=supabase&logoColor=3ECF8E" alt="Supabase" />
+  <img src="https://img.shields.io/badge/PostgreSQL_17-316192?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Deno_Edge-000000?style=for-the-badge&logo=deno&logoColor=white" alt="Deno" />
+  <img src="https://img.shields.io/badge/WebAssembly-654FF0?style=for-the-badge&logo=webassembly&logoColor=white" alt="WebAssembly" />
+  <img src="https://img.shields.io/badge/Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white" alt="Netlify" />
+</p>
+<p>
+  <img src="https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white" alt="Vitest" />
+  <img src="https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white" alt="Playwright" />
+  <img src="https://img.shields.io/badge/Sentry-362D59?style=for-the-badge&logo=sentry&logoColor=white" alt="Sentry" />
+  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" />
+</p>
+
+---
+
+## Quick Start
+
+### Prerequisites
+- **Node.js 22+** & npm
+- A **Supabase** project (PostgreSQL, Auth, Storage, Edge Functions)
+- *(Optional)* **Resend** API key for contact emails and **Google AI Studio** key for TTS generation
+
+### Local Installation
 
 ```bash
-git clone https://github.com/suufiaane13/my-portfolio.git
-cd my-portfolio
-npm install
+git clone https://github.com/suufiaane13/mon-portfolio.git
+cd mon-portfolio
+npm ci
 cp .env.example .env
 ```
 
-Configure `.env`:
+Fill in `.env` with your Supabase project credentials:
 
 ```env
-VITE_SUPABASE_URL=https://xxxx.supabase.co
-VITE_SUPABASE_ANON_KEY=eyJ...
+VITE_SUPABASE_URL=https://your-project-ref.supabase.co
+VITE_SUPABASE_ANON_KEY=<your-supabase-publishable-key>
 VITE_SITE_URL=http://localhost:5173
 ```
 
+Start the dev server and verification suite:
+
 ```bash
-npm run dev       # http://localhost:5173
-npm run build     # production build → dist/
-npm run preview   # preview production build
-npm run lint      # ESLint
+npm run dev          # Local dev server → http://localhost:5173
+npm test             # Run 38 Vitest unit tests
+npm run lint         # ESLint check
+npm run knip         # Dead code & unused dependency check
+npm run build        # TypeScript check + production bundle → dist/
+npm run test:e2e     # Playwright E2E + Axe accessibility tests
 ```
 
 ---
 
-## Environment variables
+## Configuration & Deployment
+
+<details>
+<summary><strong>Environment Variables & Supabase Secrets</strong></summary>
+
+<br />
 
 | Variable | Scope | Description |
-|----------|-------|-------------|
-| `VITE_SUPABASE_URL` | Client + Netlify | Supabase project URL |
-| `VITE_SUPABASE_ANON_KEY` | Client + Netlify | Anon key (public; protected by RLS) |
-| `VITE_SITE_URL` | Client + Netlify | Canonical site URL (SEO, OG, emails) |
+| :--- | :--- | :--- |
+| `VITE_SUPABASE_URL` | Client / Netlify | Supabase project URL |
+| `VITE_SUPABASE_ANON_KEY` | Client / Netlify | Public publishable key (enforced by RLS) |
+| `VITE_SITE_URL` | Client / Netlify | Canonical site URL for SEO, OG cards & emails |
+| `VITE_SENTRY_DSN` | Client (optional) | Sentry error & performance monitoring DSN |
 | `VITE_PLAUSIBLE_DOMAIN` | Client (optional) | Plausible analytics domain |
-| Resend, rate limits, IP salt | Supabase Edge Function secrets only | Never commit to the client repo |
+| `RESEND_API_KEY` | Supabase Secret | Resend key for `/contact` email notifications |
+| `CONTACT_TO_EMAIL` / `CONTACT_FROM_EMAIL` | Supabase Secret | Owner inbox & verified sender address |
+| `IP_HASH_SALT` | Supabase Secret | Random salt for privacy-preserving rate limiting |
+| `GOOGLE_GENERATIVE_AI_API_KEY` | Supabase Secret | Gemini TTS key for `/guide-tts` (admin-only) |
 
-Full reference: [`.env.example`](.env.example).
+Full template: [`.env.example`](.env.example)
 
----
+</details>
 
-## Supabase
+<details>
+<summary><strong>Supabase Schema, Edge Functions & Admin Setup</strong></summary>
 
-### Migrations
+<br />
 
-```bash
-supabase link --project-ref <project-ref>
-supabase db push
-```
+1. **Apply migrations**:
+   ```bash
+   supabase link --project-ref <project-ref>
+   supabase db push
+   ```
+2. **Deploy all 6 Edge Functions**:
+   ```bash
+   supabase functions deploy contact
+   supabase functions deploy subscribe-newsletter
+   supabase functions deploy submit-score
+   supabase functions deploy submit-chess-game
+   supabase functions deploy track-event
+   supabase functions deploy guide-tts
+   ```
+3. **Grant admin role** (after creating your user in Supabase Auth and disabling public sign-ups):
+   ```sql
+   update auth.users
+   set raw_app_meta_data = raw_app_meta_data || '{"role":"admin"}'::jsonb
+   where email = 'you@example.com';
+   ```
+4. **Free-tier keep-alive**: Add `SUPABASE_URL` and `SUPABASE_ANON_KEY` to GitHub Repository Secrets to enable [`.github/workflows/supabase-keepalive.yml`](.github/workflows/supabase-keepalive.yml) (runs twice weekly).
 
-Alternatively, run SQL files from `supabase/migrations/` in the SQL Editor (order by filename).
+</details>
 
-Main domains: portfolio content tables and i18n views, `contact_messages`, memory scores / leaderboard, `portfolio_events`, `newsletter_subscribers`, admin RLS, Storage policies.
+<details>
+<summary><strong>Complete npm Scripts Reference</strong></summary>
 
-### Edge Functions
+<br />
 
-| Function | Role |
-|----------|------|
-| `contact` | Contact form + Resend emails |
-| `submit-score` | Memory game score submission |
-| `track-event` | Analytics ingestion |
-| `subscribe-newsletter` | Newsletter signup |
+| Command | Purpose |
+| :--- | :--- |
+| `npm run dev` | Start Vite development server |
+| `npm run build` | Type-check (`tsc -b`) and build production bundle |
+| `npm run preview` | Preview production `dist/` locally |
+| `npm run lint` | Run ESLint across the codebase |
+| `npm run knip` | Detect unused files, exports, and dependencies |
+| `npm test` | Run Vitest unit test suite |
+| `npm run test:e2e` | Run Playwright E2E + Axe WCAG tests |
+| `npm run audit:security` | Check for high/critical npm vulnerabilities |
+| `npm run chess:book` | Rebuild Soufiane opening book from PGN dataset |
+| `npm run guide:audio` | Generate TTS audio chunks for the portfolio guide |
+| `npm run cms:seed:sql` | Regenerate idempotent CMS SQL seed from snapshot |
+| `npm run og:generate` | Regenerate `public/og-card.png` social preview |
 
-```bash
-supabase functions deploy contact
-supabase functions deploy submit-score
-supabase functions deploy track-event
-supabase functions deploy subscribe-newsletter
-```
-
-Required secrets (Supabase Dashboard → Edge Functions → Secrets): `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, `PORTFOLIO_SITE_URL`, rate-limit and hashing settings — see `.env.example`.
-
-### Storage
-
-Migration `20250614000000_portfolio_storage.sql` creates the public `portfolio` bucket with folders:
-
-`avatar/`, `logo/`, `cv/`, `projects/`
-
-Uploads are managed from the admin CMS (or via direct public URLs).
-
-### Admin account
-
-1. Authentication → Users: create a user; disable public sign-ups.
-2. Grant admin role (SQL Editor):
-
-```sql
--- See supabase/scripts/set-admin-role.sql
-update auth.users
-set raw_app_meta_data = raw_app_meta_data || '{"role":"admin"}'::jsonb
-where email = 'you@example.com';
-```
-
-3. Authentication → URL Configuration: set Site URL and Redirect URLs (`/login`, `/reset-password`).
-
-### CMS seed
-
-Reference snapshot: [`supabase/seed/portfolio-snapshot.json`](supabase/seed/portfolio-snapshot.json)
-
-```bash
-npm run cms:seed:sql
-supabase db query -f supabase/scripts/refresh-cms-from-snapshot.sql --linked
-```
-
-Idempotent upsert — safe to re-run to reset content from the snapshot.
-
-### Free plan keep-alive
-
-Free-tier Supabase projects pause after approximately **7 days** of database inactivity. This repository includes a scheduled GitHub Action that performs a read-only REST ping twice per week.
-
-Workflow: [`.github/workflows/supabase-keepalive.yml`](.github/workflows/supabase-keepalive.yml)
-
-**Repository secrets** (Settings → Secrets and variables → Actions → Repository secrets) — not Environment secrets:
-
-| Secret | Value |
-|--------|--------|
-| `SUPABASE_URL` | Same as `VITE_SUPABASE_URL` |
-| `SUPABASE_ANON_KEY` | Same as `VITE_SUPABASE_ANON_KEY` |
-
-Schedule: Monday and Thursday 08:00 UTC (`workflow_dispatch` available for manual runs).
-
-For production uptime without relying on cron, use the Supabase Pro plan (no inactivity pause).
+</details>
 
 ---
 
-## Portfolio guide
+## Project Structure
 
-Client-side assistant — no OpenAI API, no local LLM, no free-text input.
-
-- Topic menu (About, Skills, Projects, Contact, etc.)
-- Project submenu with per-project detail
-- Answers derived from CMS content, with actionable links (sections, GitHub, WhatsApp, CV, game)
-- Speech: pre-generated Piper WAV files + Web Speech API fallback
-- Floating widget on `/` and `/game`
-
-Source: `src/lib/portfolioChat/`, `src/hooks/usePortfolioGuide.ts`, `src/components/chat/PortfolioChatWidget.tsx`
-
-### Guide audio (Piper TTS)
-
-Voices: `fr_FR-tom-medium` (FR), `en_US-ryan-medium` (EN).
-
-```bash
-npm run guide:audio         # generate public/audio/guide/{fr,en}/*.wav
-npm run guide:audio:force   # regenerate all files
-```
-
-Re-run after CMS or guide text changes. Audio is served statically (no TTS API cost).
-
----
-
-## Public assets
-
-Inventory: [`public/ASSETS.md`](public/ASSETS.md)
-
-| File | Usage |
-|------|--------|
-| `logo.png` | Navbar, footer, guide, Open Graph fallback |
-| `hajji.png` | Profile photo fallback |
-| `favicon.svg` | Favicon |
-| `placeholder-project.svg` | Projects without a screenshot |
-| `CV_Soufiane.pdf` | CV download (or CMS Storage URL) |
-
-Project images: upload via admin → Storage, or place files under `public/projects/`.
-
----
-
-## Deployment (Netlify)
-
-1. Connect the GitHub repository
-2. Build command: `npm run build`
-3. Publish directory: `dist`
-4. Environment variables:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY`
-   - `VITE_SITE_URL` (production URL)
-5. Redeploy after changing environment variables
-
----
-
-## Project structure
-
-```
-src/
-  components/
-    sections/       # Public page sections + memory game
-    chat/           # Portfolio guide widget
-    admin/          # Admin layout and CMS UI
-    layout/         # Navigation, footer, container
-    ui/             # Shared primitives
-  hooks/            # Auth, content, guide, theme, game
-  services/         # Supabase clients, contact, analytics, admin CRUD
-  lib/
-    portfolioChat/  # Guide knowledge and topics
-    staticPortfolio.ts
-  i18n/             # FR / EN
-  data/             # Static fallback when Supabase is down
-  pages/            # Home, Game, Admin, Auth
-
-supabase/
-  migrations/       # Schema, RLS, seeds
-  functions/        # Deno Edge Functions
-  seed/             # portfolio-snapshot.json
-  scripts/          # Admin role + CMS refresh SQL
-
-scripts/
-  generate-cms-seed.mjs
-  generate-guide-audio.ts
-  generate-logo-base64.mjs
-
-.github/workflows/
-  supabase-keepalive.yml
+```text
+mon-portfolio/
+├── .github/workflows/       # CI (audit, lint, knip, unit, E2E, Gitleaks), Lighthouse, ZAP, Keep-Alive
+├── e2e/                     # Playwright E2E & Axe WCAG accessibility suites
+├── public/                  # Static assets, Stockfish 18 WASM, fonts, guide WAVs, theme-init.js
+├── scripts/                 # Opening book builder, TTS generator, OG card generator, security checks
+├── src/
+│   ├── components/
+│   │   ├── admin/           # Protected CMS dashboard & editors
+│   │   ├── chat/            # Interactive Voice Portfolio Guide widget
+│   │   ├── chess/           # ChessBoard, Stockfish UI, move analysis & controls
+│   │   ├── layout/          # Navbar, Footer, Container, ErrorBoundary
+│   │   ├── sections/        # Hero, About, Skills, Experience, Education, Projects, Contact, Memory
+│   │   └── ui/              # Accessible primitives (Dialog, Sheet, FocusTrap, Toaster)
+│   ├── hooks/               # useChessGame, usePortfolioGuide, useTheme, useAuth, useFocusTrap
+│   ├── i18n/                # FR / EN dictionaries & locale provider
+│   ├── lib/                 # Chess engine/rules/book/quality, Sentry, safeStorage, edgeFunction
+│   ├── pages/               # Home, Games, Auth (Login/Reset), Admin pages
+│   └── services/            # Supabase client, CMS CRUD, contact, newsletter, analytics, games
+├── supabase/
+│   ├── functions/           # 6 hardened Deno Edge Functions + shared _shared/cors.ts
+│   ├── migrations/          # PostgreSQL schema, RLS policies, security hardening, seeds
+│   └── seed/                # Portfolio CMS snapshot JSON
+├── netlify.toml             # Security headers, CSP, SPA redirects & asset caching
+└── playwright.config.ts     # E2E browser & preview server configuration
 ```
 
 ---
 
-## npm scripts
+<div align="center">
 
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Vite development server |
-| `npm run build` | TypeScript check + production build |
-| `npm run preview` | Serve `dist/` locally |
-| `npm run lint` | ESLint |
-| `npm run cms:seed:sql` | Generate CMS refresh SQL from snapshot |
-| `npm run guide:audio` | Generate Piper guide audio (incremental) |
-| `npm run guide:audio:force` | Regenerate all guide audio |
-| `npm run logo:generate` | Refresh base64 logo for contact email templates |
+### Built by **Soufiane HAJJI**
 
----
+<p>
+  <a href="https://suufiaane.netlify.app">
+    <img src="https://img.shields.io/badge/Portfolio-suufiaane.netlify.app-7c5cff?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" />
+  </a>
+  <a href="https://github.com/suufiaane13">
+    <img src="https://img.shields.io/badge/GitHub-@suufiaane13-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+  </a>
+  <a href="mailto:hjisfn@gmail.com">
+    <img src="https://img.shields.io/badge/Email-hjisfn@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+  </a>
+</p>
 
-## License
+<sub>Private repository · All rights reserved — Soufiane HAJJI</sub>
 
-Private project. All rights reserved — Soufiane HAJJI.
+</div>

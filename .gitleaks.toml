@@ -1,0 +1,10 @@
+title = "Gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore example env templates containing non-secret documentation placeholders"
+paths = [
+  '''^\.env\.example$''',
+]
