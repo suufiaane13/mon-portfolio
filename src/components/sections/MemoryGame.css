@@ -191,16 +191,16 @@
 }
 
 /* Boutons du panneau — bleu pur, pas --primary */
+.memory-game__btn {
+  border-color: var(--memory-border) !important;
+  color: var(--foreground) !important;
+}
+
 .memory-game__btn--active {
   background: var(--memory-blue) !important;
   border-color: var(--memory-blue) !important;
   color: #fff !important;
   box-shadow: 0 1px 2px rgb(37 99 235 / 0.2) !important;
-}
-
-.memory-game__btn {
-  border-color: var(--memory-border) !important;
-  color: var(--foreground) !important;
 }
 
 .memory-game__btn:hover:not(.memory-game__btn--active) {

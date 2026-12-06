@@ -84,7 +84,7 @@ const DIFFICULTY_META: Record<
 > = {
   beginner: {
     bars: 1,
-    accent: 'text-emerald-600 dark:text-emerald-400',
+    accent: 'text-emerald-800 dark:text-emerald-400',
     active:
       'border-emerald-500 bg-emerald-500/10 text-emerald-700 shadow-sm shadow-emerald-500/10 dark:text-emerald-400',
     barActive: 'bg-emerald-500',
@@ -92,7 +92,7 @@ const DIFFICULTY_META: Record<
   },
   intermediate: {
     bars: 2,
-    accent: 'text-amber-600 dark:text-amber-400',
+    accent: 'text-amber-800 dark:text-amber-400',
     active:
       'border-amber-500 bg-amber-500/10 text-amber-700 shadow-sm shadow-amber-500/10 dark:text-amber-400',
     barActive: 'bg-amber-500',
@@ -100,7 +100,7 @@ const DIFFICULTY_META: Record<
   },
   expert: {
     bars: 3,
-    accent: 'text-rose-600 dark:text-rose-400',
+    accent: 'text-rose-700 dark:text-rose-400',
     active:
       'border-rose-500 bg-rose-500/10 text-rose-700 shadow-sm shadow-rose-500/10 dark:text-rose-400',
     barActive: 'bg-rose-500',
@@ -108,7 +108,7 @@ const DIFFICULTY_META: Record<
   },
   soufiane: {
     bars: 1,
-    accent: 'text-violet-600 dark:text-violet-400',
+    accent: 'text-violet-700 dark:text-violet-400',
     active:
       'border-violet-500 bg-violet-500/10 text-violet-700 shadow-sm shadow-violet-500/10 dark:text-violet-400',
     barActive: 'bg-violet-500',
@@ -1347,7 +1347,7 @@ function ChessGamePlaying({
         </div>
 
         {game.engineError && (
-          <p className="text-center text-sm text-amber-600 dark:text-amber-400">
+          <p className="text-center text-sm text-amber-800 dark:text-amber-400">
             {t.chessGame.engineFallback}
           </p>
         )}

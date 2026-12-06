@@ -11,12 +11,12 @@
   --loader-ring-active: oklch(0.55 0.2 280);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.18 0.02 270);
-  --primary: oklch(0.55 0.2 280);
-  --primary-foreground: oklch(0.98 0 0);
+  --primary: oklch(0.49 0.21 280);
+  --primary-foreground: oklch(0.99 0 0);
   --secondary: oklch(0.94 0.01 270);
   --secondary-foreground: oklch(0.25 0.02 270);
   --muted: oklch(0.94 0.01 270);
-  --muted-foreground: oklch(0.48 0.02 270);
+  --muted-foreground: oklch(0.43 0.02 270);
   --accent: oklch(0.92 0.03 280);
   --accent-foreground: oklch(0.25 0.02 270);
   --destructive: oklch(0.577 0.245 27.325);

@@ -410,12 +410,12 @@ export function ChessBoard({
             }
           : undefined
       }
-      role="grid"
-      aria-label="Chess board"
+      role={preview ? undefined : 'grid'}
+      aria-label={preview ? undefined : 'Chess board'}
       aria-hidden={preview || undefined}
     >
       {ranks.map((rankIndex) => (
-        <div key={rankIndex} className="grid grid-cols-8" role="row">
+        <div key={rankIndex} className="grid grid-cols-8" role={preview ? undefined : 'row'}>
           {files.map((fileIndex) => {
             const square = squareAt(fileIndex, rankIndex)
             const piece = chess.get(square)
@@ -449,8 +449,8 @@ export function ChessBoard({
               <Cell
                 key={square}
                 {...(interactive ? { type: 'button' as const } : {})}
-                role="gridcell"
-                tabIndex={interactive ? 0 : -1}
+                role={preview ? undefined : 'gridcell'}
+                tabIndex={preview ? undefined : interactive ? 0 : -1}
                 onPointerDown={(event: ReactPointerEvent<HTMLElement>) => {
                   if (!interactive || !piece) return
                   if (piece.color !== orientation) return

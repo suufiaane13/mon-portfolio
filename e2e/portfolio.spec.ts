@@ -54,31 +54,70 @@ test.describe('Portfolio E2E & Accessibility', () => {
     await expect(dialog).toBeHidden()
   })
 
-  test('4. Memory game route renders interactive board', async ({ page }) => {
+  test('4. Memory game route renders interactive board and passes critical a11y checks', async ({
+    page,
+  }) => {
     const pageErrors: string[] = []
     page.on('pageerror', (err) => pageErrors.push(err.message))
 
     await page.goto('/game')
     await expect(page.locator('main')).toBeVisible()
+    await page.waitForTimeout(500)
     expect(pageErrors).toEqual([])
+
+    const scan = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
+    const critical = scan.violations.filter(
+      (v) => v.impact === 'critical' || v.impact === 'serious',
+    )
+    expect(critical, JSON.stringify(critical, null, 2)).toEqual([])
   })
 
-  test('5. Chess route loads board without runtime errors', async ({ page }) => {
+  test('5. Chess route loads board without runtime errors and passes critical a11y checks', async ({
+    page,
+  }) => {
     const pageErrors: string[] = []
     page.on('pageerror', (err) => pageErrors.push(err.message))
 
     await page.goto('/game/chess')
     await expect(page.locator('h1')).toBeVisible()
     expect(pageErrors).toEqual([])
+
+    const scan = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
+    const critical = scan.violations.filter(
+      (v) => v.impact === 'critical' || v.impact === 'serious',
+    )
+    expect(critical, JSON.stringify(critical, null, 2)).toEqual([])
   })
 
-  test('6. Admin route redirects unauthenticated users to /login', async ({ page }) => {
+  test('6. Admin route redirects unauthenticated users to /login and passes critical a11y checks', async ({
+    page,
+  }) => {
     await page.goto('/admin')
     await expect(page).toHaveURL(/\/login$/)
     await expect(page.locator('h1')).toBeVisible()
+
+    const scan = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
+    const critical = scan.violations.filter(
+      (v) => v.impact === 'critical' || v.impact === 'serious',
+    )
+    expect(critical, JSON.stringify(critical, null, 2)).toEqual([])
   })
 
-  test('7. Unknown routes render NotFoundPage', async ({ page }) => {
+  test('7. Home page passes critical a11y checks in opposite theme mode', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/')
+    const themeButton = page.getByRole('button', { name: /thème|theme|mode/i }).first()
+    await themeButton.click()
+    await page.waitForTimeout(400)
+
+    const scan = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
+    const critical = scan.violations.filter(
+      (v) => v.impact === 'critical' || v.impact === 'serious',
+    )
+    expect(critical, JSON.stringify(critical, null, 2)).toEqual([])
+  })
+
+  test('8. Unknown routes render NotFoundPage', async ({ page }) => {
     await page.goto('/route-inexistante-404')
     await expect(page.locator('body')).toContainText(/404|introuvable|not found/i)
   })

@@ -10,6 +10,8 @@ export function initSentry(): void {
   Sentry.init({
     dsn,
     environment: import.meta.env.MODE,
+    release: (import.meta.env.VITE_APP_RELEASE as string | undefined) || undefined,
+    integrations: [Sentry.browserTracingIntegration()],
     sendDefaultPii: false,
     tracesSampleRate: 0.1,
     ignoreErrors: [

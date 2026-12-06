@@ -366,7 +366,7 @@ export function MemoryGame() {
                 gridSize === 4 ? 'memory-game__grid--4' : 'memory-game__grid--6',
                 !hasGameStarted && 'memory-game__grid--idle',
               )}
-              role="grid"
+              role="group"
               aria-label={t.memoryGame.boardLabel}
             >
               {cards.map((card, index) => (
