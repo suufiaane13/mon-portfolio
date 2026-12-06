@@ -1,0 +1,39 @@
+# Supabase local config — https://supabase.com/docs/guides/cli/config
+project_id = "susu-portfolio"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[inbucket]
+enabled = true
+port = 54324
+
+[functions.contact]
+verify_jwt = false
+
+[functions.submit-score]
+verify_jwt = false
+
+[functions.submit-chess-game]
+verify_jwt = false
+
+[functions.track-event]
+verify_jwt = false
+
+[functions.subscribe-newsletter]
+verify_jwt = false
+
+[functions.guide-tts]
+verify_jwt = false

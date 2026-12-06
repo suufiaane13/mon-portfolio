@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Allow: /soufiane.pdf
+Disallow: /admin
+Disallow: /login
+Disallow: /forgot-password
+Disallow: /reset-password
+
+Sitemap: https://suufiaane.netlify.app/sitemap.xml
