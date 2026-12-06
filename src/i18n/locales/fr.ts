@@ -103,6 +103,9 @@ export const fr: Translations = {
     youWin: 'Mat — tu gagnes !',
     youLose: 'Mat — le bot gagne',
     resigned: 'Abandon — le bot gagne',
+    resignBannerTitle: 'Partie abandonnée',
+    resignBannerHint:
+      'Utilisez les flèches pour revoir la partie et repérer le moment décisif, ou lancez une revanche.',
     draw: 'Partie nulle',
     resign: 'Abandonner',
     hint: 'Indice',

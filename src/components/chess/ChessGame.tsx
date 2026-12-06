@@ -1346,6 +1346,51 @@ function ChessGamePlaying({
           </button>
         </div>
 
+        {game.status === 'resigned' && (
+          <div
+            role="status"
+            className="mx-auto flex w-full max-w-[min(100%,min(92vw,36rem))] flex-col gap-3 rounded-2xl border border-rose-500/25 bg-rose-500/[0.06] px-4 py-3.5 shadow-sm backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between md:max-w-[min(100%,34rem)] lg:max-w-[min(100%,36rem)]"
+          >
+            <div className="flex items-start gap-3">
+              <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400">
+                <Flag className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <p className="font-display text-sm font-semibold text-foreground">
+                  {t.chessGame.resignBannerTitle}
+                </p>
+                <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+                  {t.chessGame.resignBannerHint}
+                </p>
+              </div>
+            </div>
+            <div className="flex shrink-0 items-center gap-2 self-end sm:self-center">
+              {game.moves.length > 0 && (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  className="h-8 rounded-lg px-2.5 text-xs"
+                  onClick={() => {
+                    game.openReview()
+                    game.goStart()
+                  }}
+                >
+                  {t.chessGame.reviewing}
+                </Button>
+              )}
+              <Button
+                type="button"
+                size="sm"
+                className="h-8 rounded-lg px-2.5 text-xs"
+                onClick={onExitSetup}
+              >
+                {t.chessGame.newGame}
+              </Button>
+            </div>
+          </div>
+        )}
+
         {game.engineError && (
           <p className="text-center text-sm text-amber-800 dark:text-amber-400">
             {t.chessGame.engineFallback}

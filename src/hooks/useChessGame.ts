@@ -239,8 +239,23 @@ export function useChessGame({ playerColor, difficulty, engine: sharedEngine }: 
     setEngineError(null)
     const thinkStarted = Date.now()
     const preset = resolveDifficultyPreset(difficulty)
-    /** Even book replies wait a bit so opening moves don't feel instant. */
-    const minThinkMs = Math.max(450, Math.min(900, Math.round(preset.movetimeMs * 0.45)))
+    const legalCount = liveChess.moves().length
+    const plyCount = uciHistory.length
+
+    // Adaptive human-like thinking delay so the bot never slams instant moves
+    const [minDelay, maxDelay] =
+      legalCount <= 3
+        ? [500, 800]
+        : plyCount < 8
+          ? [750, 1250]
+          : difficulty === 'beginner'
+            ? [850, 1400]
+            : difficulty === 'intermediate'
+              ? [950, 1600]
+              : difficulty === 'soufiane'
+                ? [1050, 1800]
+                : [1150, 1950]
+    const minThinkMs = Math.round(minDelay + Math.random() * (maxDelay - minDelay))
 
     const waitMinThink = async () => {
       const elapsed = Date.now() - thinkStarted
@@ -310,6 +325,8 @@ export function useChessGame({ playerColor, difficulty, engine: sharedEngine }: 
         immediate: true,
         keepHash: true,
       })
+      if (gen !== gameGenRef.current) return
+      await waitMinThink()
       if (gen !== gameGenRef.current) return
       if (result.evaluation) {
         const flip = sideToMove === 'b' ? -1 : 1

@@ -103,6 +103,9 @@ export const en: Translations = {
     youWin: 'Mate — you win!',
     youLose: 'Mate — bot wins',
     resigned: 'Resigned — bot wins',
+    resignBannerTitle: 'Game resigned',
+    resignBannerHint:
+      'Step through the moves with the arrows to spot the turning point, or start a rematch.',
     draw: 'Draw',
     resign: 'Resign',
     hint: 'Hint',

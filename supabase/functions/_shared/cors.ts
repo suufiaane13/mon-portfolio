@@ -1,6 +1,7 @@
 const DEFAULT_ALLOWED_ORIGINS = [
+  'https://suufiaane.vercel.app',
+  'https://mon-portfolio-suufiaane13.vercel.app',
   'https://suufiaane.netlify.app',
-  'https://soufiane-hajji.netlify.app',
 ]
 
 function getAllowedOrigins(): string[] {

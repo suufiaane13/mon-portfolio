@@ -123,6 +123,8 @@ export interface Translations {
     youWin: string
     youLose: string
     resigned: string
+    resignBannerTitle: string
+    resignBannerHint: string
     draw: string
     resign: string
     hint: string

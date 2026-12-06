@@ -1,108 +1,113 @@
 <div align="center">
 
-<img src="./public/logo.png" alt="Soufiane HAJJI Logo" width="76" height="76" />
+<img src="./public/logo.png" alt="Logo Soufiane HAJJI" width="76" height="76" />
 
-# Soufiane HAJJI — Full-Stack Portfolio
+# Soufiane HAJJI — Portfolio Full-Stack
 
-**Bilingual (FR / EN) Full-Stack Developer & UI/UX Designer Portfolio**  
-Built with **React 19**, **TypeScript 6**, **Vite 8**, **Tailwind CSS v4**, **Supabase**, and **Stockfish 18 WASM**.
+**Portfolio bilingue (FR / EN) de développeur Full-Stack & UI/UX Designer**  
+Conçu avec **React 19**, **TypeScript 6**, **Vite 8**, **Tailwind CSS v4**, **Supabase**, **Stockfish 18 WASM** et déployé sur **Vercel**.
 
 <p align="center">
   <a href="https://github.com/suufiaane13/mon-portfolio/actions/workflows/ci.yml">
-    <img src="https://github.com/suufiaane13/mon-portfolio/actions/workflows/ci.yml/badge.svg" alt="CI Status" />
+    <img src="https://github.com/suufiaane13/mon-portfolio/actions/workflows/ci.yml/badge.svg" alt="Statut CI" />
+  </a>
+  <a href="https://github.com/suufiaane13/mon-portfolio/actions/workflows/semgrep.yml">
+    <img src="https://github.com/suufiaane13/mon-portfolio/actions/workflows/semgrep.yml/badge.svg" alt="Semgrep SAST" />
   </a>
   <a href="https://github.com/suufiaane13/mon-portfolio/actions/workflows/security-scan.yml">
-    <img src="https://github.com/suufiaane13/mon-portfolio/actions/workflows/security-scan.yml/badge.svg" alt="Security Scan" />
+    <img src="https://github.com/suufiaane13/mon-portfolio/actions/workflows/security-scan.yml/badge.svg" alt="OWASP ZAP" />
   </a>
   <a href="https://github.com/suufiaane13/mon-portfolio/actions/workflows/lighthouse.yml">
     <img src="https://github.com/suufiaane13/mon-portfolio/actions/workflows/lighthouse.yml/badge.svg" alt="Lighthouse CI" />
   </a>
-  <a href="https://suufiaane.netlify.app">
-    <img src="https://img.shields.io/badge/Live_Demo-suufiaane.netlify.app-7c5cff?style=flat&logo=netlify&logoColor=white" alt="Live Demo" />
+  <a href="https://suufiaane.vercel.app">
+    <img src="https://img.shields.io/badge/D%C3%A9mo_Live-Vercel-000000?style=flat&logo=vercel&logoColor=white" alt="Démo Live" />
   </a>
   <img src="https://img.shields.io/badge/TypeScript-6.0-3178C6?style=flat&logo=typescript&logoColor=white" alt="TypeScript 6" />
   <img src="https://img.shields.io/badge/React-19-149ECA?style=flat&logo=react&logoColor=white" alt="React 19" />
-  <img src="https://img.shields.io/badge/Supabase-Postgres_17-3ECF8E?style=flat&logo=supabase&logoColor=white" alt="Supabase" />
+  <img src="https://img.shields.io/badge/Supabase-PostgreSQL_17-3ECF8E?style=flat&logo=supabase&logoColor=white" alt="Supabase" />
 </p>
 
 <p align="center">
-  <a href="https://suufiaane.netlify.app"><strong>Live Demo</strong></a>
+  <a href="https://suufiaane.vercel.app"><strong>Démo Live</strong></a>
   &nbsp;·&nbsp;
-  <a href="#architecture">Architecture</a>
+  <a href="#architecture-système">Architecture</a>
   &nbsp;·&nbsp;
-  <a href="#features">Features</a>
+  <a href="#fonctionnalités">Fonctionnalités</a>
   &nbsp;·&nbsp;
-  <a href="#chess-engine--interactive-lab">Chess Engine</a>
+  <a href="#moteur-déchecs--laboratoire-interactif">Échecs & Stockfish</a>
   &nbsp;·&nbsp;
-  <a href="#security--quality-engineering">Security & CI</a>
+  <a href="#sécurité--qualité-devsecops">Sécurité & CI</a>
   &nbsp;·&nbsp;
-  <a href="#quick-start">Quick Start</a>
+  <a href="#démarrage-rapide">Démarrage rapide</a>
+  &nbsp;·&nbsp;
+  <a href="#déploiement-vercel-cli">Vercel CLI</a>
 </p>
 
 <br />
 
-<img src="./public/og-card.png" alt="Portfolio Preview Banner" width="840" />
+<img src="./public/og-card.png" alt="Aperçu du Portfolio" width="840" />
 
 </div>
 
 ---
 
-## Highlights at a Glance
+## Vue d'ensemble
 
-| Pillar | Implementation |
+| Pilier | Implémentation |
 | :--- | :--- |
-| **Frontend SPA** | React 19, TypeScript 6, Vite 8, Tailwind CSS v4, Framer Motion, zero-FOUC theme bootstrap |
-| **Backend & CMS** | Supabase PostgreSQL 17, strict Row-Level Security (RLS), Storage buckets, 6 Deno Edge Functions |
-| **Interactive Lab** | Stockfish 18 WASM Chess (4 bots + custom PGN opening book + post-game analysis), Memory Game, Voice Guide |
-| **Security & QA** | 38 Vitest unit tests, 25 Playwright E2E + Axe WCAG checks, Gitleaks, Knip, Lighthouse CI, OWASP ZAP |
+| **Frontend SPA** | React 19, TypeScript 6, Vite 8, Tailwind CSS v4, Framer Motion, thème sombre/clair sans flash (`theme-init.js`) |
+| **Backend & CMS** | Supabase PostgreSQL 17, politiques RLS strictes, buckets Storage, 6 Edge Functions Deno durcies |
+| **Labo Interactif** | Échecs contre **Stockfish 18 WASM** (4 bots + répertoire PGN personnel + analyse post-partie), Memory, Guide vocal |
+| **DevSecOps & QA** | 38 tests Vitest + LCOV, 25+ tests Playwright E2E + axe-core WCAG AA, Semgrep SAST, Gitleaks, pgTAP, SonarCloud, OWASP ZAP, Sentry |
 
 ---
 
-## Architecture
+## Architecture système
 
-The application pairs a fast, bilingual public SPA with a protected **Admin CMS** (`/admin`) backed by **Supabase**. If the backend is ever unreachable, a typed static snapshot (`src/data/` + `src/i18n/`) guarantees zero downtime for visitors.
+L'application associe un site public ultra-rapide et bilingue à un **CMS d'administration** (`/admin`) piloté par **Supabase**. En cas d'indisponibilité réseau, un snapshot statique typé (`src/data/` + `src/i18n/`) garantit la continuité d'affichage.
 
 ```mermaid
 flowchart TB
-  subgraph Client["Public SPA · Netlify Edge CDN"]
-    Home["Portfolio Sections (FR / EN)"]
-    Chess["Chess vs Stockfish 18 WASM"]
-    Memory["Memory Game"]
-    Guide["Voice Guide (WAV + Web Speech)"]
+  subgraph Client["SPA Publique · Vercel Edge Network"]
+    Accueil["Sections Portfolio (FR / EN)"]
+    Echecs["Échecs · Stockfish 18 WASM"]
+    Memory["Jeu de Mémoire"]
+    Guide["Guide Vocal (WAV + Web Speech)"]
   end
 
-  subgraph Admin["Protected Admin CMS (/admin)"]
-    CMS["Content Editor (Projects, Skills, CV)"]
-    Inbox["Contact Inbox & Newsletter"]
-    Analytics["Analytics & Leaderboards"]
-    TTS["Voice Guide TTS Studio"]
+  subgraph Admin["CMS Admin Protégé (/admin)"]
+    CMS["Éditeur de contenu (Projets, Compétences, CV)"]
+    Messages["Boîte de réception & Newsletter"]
+    Stats["Analytiques & Classements"]
+    StudioTTS["Studio Audio TTS (Guide)"]
   end
 
   subgraph Supabase["Supabase Cloud (eu-west-1)"]
     Auth["Supabase Auth · role = admin"]
-    DB[("PostgreSQL 17 + RLS + Column Grants")]
-    Storage["Storage Buckets (portfolio · guide-audio)"]
-    Edge["6 Hardened Deno Edge Functions"]
+    DB[("PostgreSQL 17 + RLS + pgTAP")]
+    Storage["Buckets Storage (portfolio · guide-audio)"]
+    Edge["6 Edge Functions Deno durcies"]
   end
 
-  subgraph External["Integrations & Observability"]
-    Resend["Resend Transactional Email"]
-    Gemini["Google Gemini TTS API"]
-    Sentry["Sentry Error & Perf Monitoring"]
+  subgraph Services["Intégrations & Observabilité"]
+    Resend["Resend · Emails transactionnels"]
+    Gemini["Google Gemini TTS"]
+    Sentry["Sentry EU · Erreurs & Traces"]
   end
 
-  Home --> DB
+  Accueil --> DB
   Guide --> Storage
-  Chess --> Edge
+  Echecs --> Edge
   Memory --> Edge
-  Home --> Edge
+  Accueil --> Edge
 
   Admin --> Auth
   CMS --> DB
   CMS --> Storage
-  Inbox --> DB
-  Analytics --> DB
-  TTS --> Edge
+  Messages --> DB
+  Stats --> DB
+  StudioTTS --> Edge
 
   Edge --> DB
   Edge --> Resend
@@ -113,94 +118,97 @@ flowchart TB
 
 ---
 
-## Features
+## Fonctionnalités
 
-### Public Portfolio
-| Module | Highlights |
+### Site public
+| Module | Détails |
 | :--- | :--- |
-| **Bilingual i18n (FR / EN)** | Instant locale toggle syncing both UI copy and PostgreSQL i18n views (`v_*_i18n`) |
-| **Zero-FOUC Theme** | Dark / Light mode initialized synchronously via `public/theme-init.js` |
-| **Dynamic Projects** | Tag filtering, accessible modal dialog with focus trap, live demo & GitHub links |
-| **Contact & Newsletter** | Zod + React Hook Form validation, honeypot, rate-limited Edge Functions, Resend HTML emails |
-| **Voice Portfolio Guide** | Client-side interactive guide (zero LLM runtime cost) with pre-generated WAV narration & Web Speech fallback |
-| **Analytics** | Privacy-friendly event tracking (`track-event`) with IP hashing + optional Plausible integration |
+| **Bilingue FR / EN** | Changement de langue instantané synchronisant l'interface et les vues PostgreSQL (`v_*_i18n`) |
+| **Thème sombre / clair** | Initialisé de façon synchrone avant le rendu React via `public/theme-init.js` (zéro FOUC) |
+| **Projets filtrables** | Filtrage par technologies, modale accessible avec piège de focus (`useFocusTrap`), liens démo & GitHub |
+| **Contact & Newsletter** | Validation Zod + React Hook Form, honeypot anti-spam, rate-limit IP côté serveur, emails HTML Resend |
+| **Guide vocal interactif** | Assistant structuré 100 % côté client (0 coût LLM à l'exécution) avec pistes WAV pré-générées et fallback Web Speech |
+| **Analytiques** | Suivi d'événements respectueux de la vie privée (`track-event`) avec hachage IP salé + support Plausible |
 
-### Admin CMS (`/admin`)
-| Route | Capabilities |
+### Espace d'administration (`/admin`)
+| Route | Rôle |
 | :--- | :--- |
-| `/admin` | Live KPI dashboard (messages, games, subscribers, analytics) |
-| `/admin/content/*` | Full FR/EN CRUD for profile, projects, skills, experience, education, social links & Storage uploads |
-| `/admin/messages` | Contact inbox with read/archived status management and deletion |
-| `/admin/analytics` | Traffic breakdown, top interactions, and time-series activity charts |
-| `/admin/scores` | Moderation for Memory and Chess leaderboards |
-| `/admin/newsletter` | Subscriber management and export |
-| `/admin/guide` | Script editor + on-demand Gemini TTS audio generation to Supabase Storage |
+| `/admin` | Tableau de bord synthétique (messages, parties, abonnés, trafic) |
+| `/admin/content/*` | CRUD bilingue FR/EN complet (profil, projets, compétences, expériences, formations, réseaux, uploads Storage) |
+| `/admin/messages` | Boîte de réception contact avec statuts lu/archivé et suppression |
+| `/admin/analytics` | Journal d'activité, pages populaires et graphiques d'évolution |
+| `/admin/scores` | Modération des classements Memory et Échecs |
+| `/admin/newsletter` | Gestion des abonnés |
+| `/admin/guide` | Éditeur des 24 scripts vocaux et génération audio Gemini TTS à la demande |
 
 ---
 
-## Chess Engine & Interactive Lab
+## Moteur d'échecs & Laboratoire interactif
 
-The `/games` hub features a full-featured **Chess** experience running **Stockfish 18 Lite (WebAssembly)** in a dedicated Web Worker, keeping the UI at 60 FPS even during deep search and post-game analysis.
+L'espace `/game/chess` embarque **Stockfish 18 Lite (WebAssembly)** dans un Web Worker dédié pour maintenir une fluidité de 60 FPS en jeu comme en analyse.
 
-- **4 Playable Opponents**: Beginner, Intermediate, Expert, and **Soufiane Bot** — powered by a custom 4-field FEN opening book generated from real games (`scripts/build-soufiane-book.mjs`).
-- **Tactile Board UX**: Synchronous Pointer Capture drag & drop, click-to-move, legal move hints, premoves, keyboard shortcuts, promotion modal, sound effects, and board orientation flip.
-- **Post-Game Review**: Evaluates every ply with move quality badges (`brilliant`, `great`, `best`, `good`, `inaccuracy`, `mistake`, `blunder`), opening detection, and server-validated leaderboard submission.
+- **4 adversaires jouables** : Débutant (~500 Elo), Intermédiaire (~1200 Elo), Expert (~2000 Elo) et **Bot Soufiane**, entraîné sur un répertoire d'ouvertures réel généré à partir de parties PGN (`scripts/build-soufiane-book.mjs`).
+- **Rythme humain adaptatif** : délai de réflexion naturel (500 à 1950 ms selon la phase de partie, le nombre de coups légaux et la difficulté) pour éviter les coups instantanés robotiques.
+- **Expérience plateau soignée** : glisser-déposer synchrone (Pointer Capture), clic-pour-jouer, prémoves, indices tactiques, bandeau d'abandon élégant avec accès direct à la révision, sons et retournement du plateau.
+- **Analyse post-partie** : classification de chaque coup (`brillant`, `excellent`, `meilleur`, `bon`, `imprécision`, `erreur`, `gaffe`), détection d'ouverture et enregistrement validé côté serveur.
 
 ```mermaid
 sequenceDiagram
   autonumber
-  actor Player
-  participant UI as ChessBoard / useChessGame
-  participant Book as Soufiane Opening Book
-  participant SF as Stockfish 18 WASM Worker
+  actor Joueur
+  participant UI as Échiquier / useChessGame
+  participant Livre as Répertoire Soufiane
+  participant SF as Stockfish 18 WASM (Worker)
   participant API as Edge Function (submit-chess-game)
 
-  Player->>UI: Plays move (Drag & Drop or Click)
-  UI->>UI: Validate via chess.js & detect opening
-  alt Bot = Soufiane & position in book
-    UI->>Book: Lookup normalized 4-field FEN
-    Book-->>UI: Weighted move (safety-checked)
-  else Engine search
+  Joueur->>UI: Joue un coup (Glisser-déposer ou Clic)
+  UI->>UI: Validation chess.js + détection d'ouverture
+  alt Bot = Soufiane & position dans le livre
+    UI->>Livre: Recherche FEN normalisé (4 champs)
+    Livre-->>UI: Coup pondéré (vérifié sans gaffe matérielle)
+  else Calcul moteur
     UI->>SF: position fen + go depth / movetime
-    SF-->>UI: bestmove + centipawn / mate score
+    SF-->>UI: Meilleur coup + évaluation (centipions / mat)
   end
-  UI-->>Player: Animate move + update eval bar
-  Note over Player,SF: On Checkmate / Draw / Resign
-  UI->>SF: Run post-game move quality analysis
-  Player->>API: Submit game record (UCI + SAN + metadata)
-  API-->>Player: Validated rank & leaderboard update
+  UI->>UI: Tempo humain adaptatif (500–1950 ms)
+  UI-->>Joueur: Animation du coup + mise à jour barre d'éval
+  Note over Joueur,SF: Fin de partie (Mat / Nulle / Abandon)
+  UI->>SF: Analyse post-partie coup par coup
+  Joueur->>API: Envoi de la partie (UCI + SAN + métadonnées)
+  API-->>Joueur: Validation anti-triche & rang au classement
 ```
 
 ---
 
-## Security & Quality Engineering
+## Sécurité & Qualité DevSecOps
 
-Security is enforced at every layer — CDN headers, database permissions, Edge Functions, and automated CI pipelines.
+La sécurité est verrouillée sur chaque couche : en-têtes Edge Vercel, permissions PostgreSQL, Edge Functions Deno et chaîne CI/CD automatisée.
 
-| Layer | Controls Implemented |
+| Couche | Mesures appliquées |
 | :--- | :--- |
-| **HTTP Headers (`netlify.toml`)** | Strict CSP (`wasm-unsafe-eval`, no inline scripts), HSTS (`preload`), `X-Frame-Options: DENY`, `COOP`/`CORP: same-origin`, `nosniff` |
-| **Database (`PostgreSQL 17`)** | RLS enabled on every table, `public.is_admin()` with `SECURITY INVOKER` + locked `search_path`, column-level `REVOKE/GRANT` hiding `ip_hash` from `anon` (**0 Supabase Security Advisor warnings**) |
-| **Edge Functions (Deno)** | Shared `_shared/cors.ts` origin allowlist, `cf-connecting-ip` / `x-real-ip` rate limiting, SHA-256 salted IP hashing, honeypots, path-traversal regex guard on `guide-tts`, admin JWT role verification |
-| **Observability** | Sentry SDK with hidden source maps upload in production builds |
+| **En-têtes HTTP (`vercel.json`)** | CSP stricte (`wasm-unsafe-eval`, sans script inline), HSTS (`preload`), `X-Frame-Options: DENY`, `COOP`/`CORP: same-origin`, `nosniff` |
+| **Base de données (`PostgreSQL 17`)** | RLS sur toutes les tables, `is_admin()` en `SECURITY INVOKER`, privilèges colonnes masquant `ip_hash` à `anon` (**0 alerte Security Advisor** + **16/16 tests pgTAP**) |
+| **Edge Functions (Deno)** | CORS strict par liste d'origines (`_shared/cors.ts`), rate-limit par IP hachée SHA-256, honeypots, validation stricte et protection path-traversal sur `guide-tts` |
+| **Accessibilité & Observabilité** | Audit **axe-core WCAG 2.1 AA** sur toutes les pages (sombre & clair), **Sentry EU** avec traces et source maps privées |
 
-### Automated CI/CD Pipeline
+### Pipeline CI/CD automatisé
 
 ```mermaid
 flowchart LR
-  Push["Push / PR to main"] --> CI1["npm audit · ESLint · Knip"]
-  CI1 --> CI2["Vitest (38 unit tests)"]
-  CI2 --> CI3["tsc -b & vite build"]
-  CI3 --> E2E["Playwright E2E + Axe WCAG (25 tests)"]
-  Push --> Leaks["Gitleaks Secret Scan"]
-  Push -.->|Weekly / Manual| ZAP["OWASP ZAP Baseline"]
-  Push -.->|Deploy| LH["Lighthouse CI"]
-  Cron["2x / Week Cron"] --> KeepAlive["Supabase Keep-Alive Ping"]
+  Push["Push / PR vers main"] --> Qualite["npm audit · ESLint · Knip"]
+  Qualite --> Tests["Vitest (38 tests + LCOV)"]
+  Tests --> Build["tsc -b & vite build"]
+  Build --> E2E["Playwright E2E + axe-core WCAG"]
+  Build --> LH["Lighthouse CI"]
+  Push --> SAST["Semgrep SAST + Gitleaks"]
+  Tests -.->|Si SONAR_TOKEN| Sonar["SonarCloud Quality Gate"]
+  Cron1["Hebdo / Manuel"] --> ZAP["OWASP ZAP Baseline (Prod)"]
+  Cron2["2× / Semaine"] --> KeepAlive["Ping Supabase Keep-Alive"]
 ```
 
 ---
 
-## Tech Stack
+## Stack technique
 
 <p>
   <img src="https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 19" />
@@ -211,28 +219,29 @@ flowchart LR
 </p>
 <p>
   <img src="https://img.shields.io/badge/Supabase-1C1C1C?style=for-the-badge&logo=supabase&logoColor=3ECF8E" alt="Supabase" />
-  <img src="https://img.shields.io/badge/PostgreSQL_17-316192?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/PostgreSQL_17-316192?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL 17" />
   <img src="https://img.shields.io/badge/Deno_Edge-000000?style=for-the-badge&logo=deno&logoColor=white" alt="Deno" />
   <img src="https://img.shields.io/badge/WebAssembly-654FF0?style=for-the-badge&logo=webassembly&logoColor=white" alt="WebAssembly" />
-  <img src="https://img.shields.io/badge/Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white" alt="Netlify" />
+  <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
 </p>
 <p>
   <img src="https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white" alt="Vitest" />
   <img src="https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white" alt="Playwright" />
   <img src="https://img.shields.io/badge/Sentry-362D59?style=for-the-badge&logo=sentry&logoColor=white" alt="Sentry" />
+  <img src="https://img.shields.io/badge/SonarCloud-F3702A?style=for-the-badge&logo=sonarcloud&logoColor=white" alt="SonarCloud" />
   <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" />
 </p>
 
 ---
 
-## Quick Start
+## Démarrage rapide
 
-### Prerequisites
+### Prérequis
 - **Node.js 22+** & npm
-- A **Supabase** project (PostgreSQL, Auth, Storage, Edge Functions)
-- *(Optional)* **Resend** API key for contact emails and **Google AI Studio** key for TTS generation
+- Un projet **Supabase** (PostgreSQL, Auth, Storage, Edge Functions)
+- *(Optionnel)* Compte **Resend** (emails contact) et clé **Google AI Studio** (génération audio TTS)
 
-### Local Installation
+### Installation locale
 
 ```bash
 git clone https://github.com/suufiaane13/mon-portfolio.git
@@ -241,61 +250,83 @@ npm ci
 cp .env.example .env
 ```
 
-Fill in `.env` with your Supabase project credentials:
+Renseignez `.env` avec vos identifiants Supabase :
 
 ```env
-VITE_SUPABASE_URL=https://your-project-ref.supabase.co
-VITE_SUPABASE_ANON_KEY=<your-supabase-publishable-key>
+VITE_SUPABASE_URL=https://votre-projet.supabase.co
+VITE_SUPABASE_ANON_KEY=<votre-cle-publique-supabase>
 VITE_SITE_URL=http://localhost:5173
 ```
 
-Start the dev server and verification suite:
+Lancer le serveur local et la suite de vérifications :
 
 ```bash
-npm run dev          # Local dev server → http://localhost:5173
-npm test             # Run 38 Vitest unit tests
-npm run lint         # ESLint check
-npm run knip         # Dead code & unused dependency check
-npm run build        # TypeScript check + production bundle → dist/
-npm run test:e2e     # Playwright E2E + Axe accessibility tests
+npm run dev            # Serveur de développement → http://localhost:5173
+npm run test:coverage  # 38 tests unitaires Vitest + rapport LCOV
+npm run lint           # Vérification ESLint
+npm run knip           # Détection de code ou dépendances inutilisés
+npm run build          # Vérification TypeScript + build de production → dist/
+npm run test:e2e       # Tests Playwright E2E + accessibilité axe-core WCAG
 ```
 
 ---
 
-## Configuration & Deployment
+## Déploiement (Vercel CLI)
+
+Le projet est préconfiguré pour **Vercel** via [`vercel.json`](vercel.json) (en-têtes de sécurité, CSP, cache long terme et réécriture SPA).
+
+```bash
+# 1. Connexion et liaison du projet
+npx vercel login
+npx vercel link
+
+# 2. Ajouter les variables d'environnement de production
+npx vercel env add VITE_SUPABASE_URL production
+npx vercel env add VITE_SUPABASE_ANON_KEY production
+npx vercel env add VITE_SITE_URL production
+npx vercel env add VITE_SENTRY_DSN production
+
+# 3. Déployer en aperçu ou en production
+npm run deploy         # Déploiement Preview
+npm run deploy:prod    # Déploiement Production
+```
+
+---
+
+## Configuration avancée
 
 <details>
-<summary><strong>Environment Variables & Supabase Secrets</strong></summary>
+<summary><strong>Variables d'environnement & Secrets Supabase</strong></summary>
 
 <br />
 
-| Variable | Scope | Description |
+| Variable | Portée | Description |
 | :--- | :--- | :--- |
-| `VITE_SUPABASE_URL` | Client / Netlify | Supabase project URL |
-| `VITE_SUPABASE_ANON_KEY` | Client / Netlify | Public publishable key (enforced by RLS) |
-| `VITE_SITE_URL` | Client / Netlify | Canonical site URL for SEO, OG cards & emails |
-| `VITE_SENTRY_DSN` | Client (optional) | Sentry error & performance monitoring DSN |
-| `VITE_PLAUSIBLE_DOMAIN` | Client (optional) | Plausible analytics domain |
-| `RESEND_API_KEY` | Supabase Secret | Resend key for `/contact` email notifications |
-| `CONTACT_TO_EMAIL` / `CONTACT_FROM_EMAIL` | Supabase Secret | Owner inbox & verified sender address |
-| `IP_HASH_SALT` | Supabase Secret | Random salt for privacy-preserving rate limiting |
-| `GOOGLE_GENERATIVE_AI_API_KEY` | Supabase Secret | Gemini TTS key for `/guide-tts` (admin-only) |
+| `VITE_SUPABASE_URL` | Client / Vercel | URL du projet Supabase |
+| `VITE_SUPABASE_ANON_KEY` | Client / Vercel | Clé publique (protégée par RLS) |
+| `VITE_SITE_URL` | Client / Vercel | URL canonique (SEO, Open Graph, emails) |
+| `VITE_SENTRY_DSN` | Client / Vercel | DSN Sentry pour le suivi d'erreurs & performances |
+| `VITE_PLAUSIBLE_DOMAIN` | Client (optionnel) | Domaine Plausible Analytics |
+| `RESEND_API_KEY` | Secret Supabase | Clé API Resend pour les emails de contact |
+| `CONTACT_TO_EMAIL` / `CONTACT_FROM_EMAIL` | Secret Supabase | Adresse de réception et expéditeur vérifié |
+| `IP_HASH_SALT` | Secret Supabase | Sel aléatoire pour le hachage IP du rate-limit |
+| `GOOGLE_GENERATIVE_AI_API_KEY` | Secret Supabase | Clé Gemini TTS pour `/guide-tts` (admin uniquement) |
 
-Full template: [`.env.example`](.env.example)
+Référence complète : [`.env.example`](.env.example)
 
 </details>
 
 <details>
-<summary><strong>Supabase Schema, Edge Functions & Admin Setup</strong></summary>
+<summary><strong>Supabase : Migrations, Edge Functions, pgTAP & Admin</strong></summary>
 
 <br />
 
-1. **Apply migrations**:
+1. **Appliquer les migrations** :
    ```bash
    supabase link --project-ref <project-ref>
    supabase db push
    ```
-2. **Deploy all 6 Edge Functions**:
+2. **Déployer les 6 Edge Functions** :
    ```bash
    supabase functions deploy contact
    supabase functions deploy subscribe-newsletter
@@ -304,78 +335,83 @@ Full template: [`.env.example`](.env.example)
    supabase functions deploy track-event
    supabase functions deploy guide-tts
    ```
-3. **Grant admin role** (after creating your user in Supabase Auth and disabling public sign-ups):
+3. **Attribuer le rôle administrateur** (après création du compte dans Supabase Auth et désactivation des inscriptions publiques) :
    ```sql
    update auth.users
    set raw_app_meta_data = raw_app_meta_data || '{"role":"admin"}'::jsonb
-   where email = 'you@example.com';
+   where email = 'vous@exemple.com';
    ```
-4. **Free-tier keep-alive**: Add `SUPABASE_URL` and `SUPABASE_ANON_KEY` to GitHub Repository Secrets to enable [`.github/workflows/supabase-keepalive.yml`](.github/workflows/supabase-keepalive.yml) (runs twice weekly).
+4. **Tests RLS pgTAP** : suite complète dans [`supabase/tests/rls_security.test.sql`](supabase/tests/rls_security.test.sql).
+5. **Maintien actif (plan gratuit)** : ajoutez `SUPABASE_URL` et `SUPABASE_ANON_KEY` dans *GitHub → Settings → Secrets → Actions* pour le workflow [`.github/workflows/supabase-keepalive.yml`](.github/workflows/supabase-keepalive.yml).
 
 </details>
 
 <details>
-<summary><strong>Complete npm Scripts Reference</strong></summary>
+<summary><strong>Liste complète des scripts npm</strong></summary>
 
 <br />
 
-| Command | Purpose |
+| Commande | Utilité |
 | :--- | :--- |
-| `npm run dev` | Start Vite development server |
-| `npm run build` | Type-check (`tsc -b`) and build production bundle |
-| `npm run preview` | Preview production `dist/` locally |
-| `npm run lint` | Run ESLint across the codebase |
-| `npm run knip` | Detect unused files, exports, and dependencies |
-| `npm test` | Run Vitest unit test suite |
-| `npm run test:e2e` | Run Playwright E2E + Axe WCAG tests |
-| `npm run audit:security` | Check for high/critical npm vulnerabilities |
-| `npm run chess:book` | Rebuild Soufiane opening book from PGN dataset |
-| `npm run guide:audio` | Generate TTS audio chunks for the portfolio guide |
-| `npm run cms:seed:sql` | Regenerate idempotent CMS SQL seed from snapshot |
-| `npm run og:generate` | Regenerate `public/og-card.png` social preview |
+| `npm run dev` | Serveur de développement Vite |
+| `npm run build` | Vérification TypeScript (`tsc -b`) + build de production |
+| `npm run preview` | Prévisualisation locale de `dist/` |
+| `npm run deploy` / `npm run deploy:prod` | Déploiement Preview / Production via **Vercel CLI** |
+| `npm run lint` | Analyse ESLint |
+| `npm run knip` | Détection de fichiers, exports et paquets inutilisés |
+| `npm test` / `npm run test:coverage` | Tests unitaires Vitest (+ couverture LCOV pour SonarCloud) |
+| `npm run test:e2e` | Tests Playwright E2E + accessibilité axe-core WCAG |
+| `npm run audit:security` | Audit des vulnérabilités npm (high / critical) |
+| `npm run chess:book` | Reconstruire le livre d'ouvertures Soufiane depuis le PGN |
+| `npm run guide:audio` | Générer les fichiers audio du guide vocal |
+| `npm run cms:seed:sql` | Regénérer le seed SQL idempotent depuis le snapshot CMS |
+| `npm run og:generate` | Regénérer la carte sociale `public/og-card.png` |
 
 </details>
 
 ---
 
-## Project Structure
+## Arborescence du projet
 
 ```text
 mon-portfolio/
-├── .github/workflows/       # CI (audit, lint, knip, unit, E2E, Gitleaks), Lighthouse, ZAP, Keep-Alive
-├── e2e/                     # Playwright E2E & Axe WCAG accessibility suites
-├── public/                  # Static assets, Stockfish 18 WASM, fonts, guide WAVs, theme-init.js
-├── scripts/                 # Opening book builder, TTS generator, OG card generator, security checks
+├── .github/workflows/       # CI, Semgrep SAST, SonarCloud, Lighthouse, OWASP ZAP, Keep-Alive
+├── .zap/                    # Règles OWASP ZAP Baseline
+├── e2e/                     # Suites Playwright E2E & accessibilité axe-core WCAG
+├── public/                  # Assets statiques, Stockfish 18 WASM, polices, WAV, theme-init.js
+├── scripts/                 # Générateurs (livre PGN, audio TTS, carte OG, vérif sécurité)
 ├── src/
 │   ├── components/
-│   │   ├── admin/           # Protected CMS dashboard & editors
-│   │   ├── chat/            # Interactive Voice Portfolio Guide widget
-│   │   ├── chess/           # ChessBoard, Stockfish UI, move analysis & controls
-│   │   ├── layout/          # Navbar, Footer, Container, ErrorBoundary
-│   │   ├── sections/        # Hero, About, Skills, Experience, Education, Projects, Contact, Memory
-│   │   └── ui/              # Accessible primitives (Dialog, Sheet, FocusTrap, Toaster)
+│   │   ├── admin/           # Interface CMS & modération
+│   │   ├── chat/            # Widget Guide vocal
+│   │   ├── chess/           # Échiquier, UI Stockfish, analyse des coups & bandeau abandon
+│   │   ├── layout/          # Navigation, pied de page, ErrorBoundary
+│   │   ├── sections/        # Accueil, À propos, Compétences, Projets, Contact, Memory
+│   │   └── ui/              # Primitives accessibles (Dialog, Sheet, FocusTrap, Toaster)
 │   ├── hooks/               # useChessGame, usePortfolioGuide, useTheme, useAuth, useFocusTrap
-│   ├── i18n/                # FR / EN dictionaries & locale provider
-│   ├── lib/                 # Chess engine/rules/book/quality, Sentry, safeStorage, edgeFunction
-│   ├── pages/               # Home, Games, Auth (Login/Reset), Admin pages
-│   └── services/            # Supabase client, CMS CRUD, contact, newsletter, analytics, games
+│   ├── i18n/                # Dictionnaires FR / EN & provider de langue
+│   ├── lib/                 # Moteur d'échecs, règles, qualité des coups, Sentry, safeStorage
+│   ├── pages/               # Accueil, Jeux, Authentification, Pages Admin
+│   └── services/            # Client Supabase, CRUD CMS, contact, newsletter, analytics, jeux
 ├── supabase/
-│   ├── functions/           # 6 hardened Deno Edge Functions + shared _shared/cors.ts
-│   ├── migrations/          # PostgreSQL schema, RLS policies, security hardening, seeds
-│   └── seed/                # Portfolio CMS snapshot JSON
-├── netlify.toml             # Security headers, CSP, SPA redirects & asset caching
-└── playwright.config.ts     # E2E browser & preview server configuration
+│   ├── functions/           # 6 Edge Functions Deno durcies + _shared/cors.ts
+│   ├── migrations/          # Schéma PostgreSQL, RLS, durcissement sécurité, seeds
+│   ├── seed/                # Snapshot JSON du CMS
+│   └── tests/               # Suite de tests SQL pgTAP (RLS & privilèges colonnes)
+├── sonar-project.properties # Configuration SonarCloud + couverture LCOV
+├── vercel.json              # En-têtes de sécurité, CSP, cache et réécritures SPA Vercel
+└── playwright.config.ts     # Configuration navigateur E2E & serveur de prévisualisation
 ```
 
 ---
 
 <div align="center">
 
-### Built by **Soufiane HAJJI**
+### Développé par **Soufiane HAJJI**
 
 <p>
-  <a href="https://suufiaane.netlify.app">
-    <img src="https://img.shields.io/badge/Portfolio-suufiaane.netlify.app-7c5cff?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" />
+  <a href="https://suufiaane.vercel.app">
+    <img src="https://img.shields.io/badge/Portfolio-suufiaane.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" />
   </a>
   <a href="https://github.com/suufiaane13">
     <img src="https://img.shields.io/badge/GitHub-@suufiaane13-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
@@ -385,6 +421,6 @@ mon-portfolio/
   </a>
 </p>
 
-<sub>Private repository · All rights reserved — Soufiane HAJJI</sub>
+<sub>Projet privé · Tous droits réservés — Soufiane HAJJI</sub>
 
 </div>

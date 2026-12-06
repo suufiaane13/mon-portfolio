@@ -35,7 +35,7 @@ function escapeHtml(value: string) {
 }
 
 function siteUrl() {
-  return Deno.env.get('PORTFOLIO_SITE_URL') ?? 'https://suufiaane.netlify.app'
+  return Deno.env.get('PORTFOLIO_SITE_URL') ?? 'https://suufiaane.vercel.app'
 }
 
 function logoSrc() {

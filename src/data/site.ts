@@ -3,7 +3,7 @@ export const siteConfig = {
   title: 'Soufiane HAJJI — Développeur Full-Stack & UI/UX Designer',
   description:
     'Portfolio de Soufiane HAJJI. Développeur Full-Stack & UI/UX Designer spécialisé en React, TypeScript, Node.js et Tailwind CSS.',
-  url: import.meta.env.VITE_SITE_URL ?? 'https://suufiaane.netlify.app',
+  url: import.meta.env.VITE_SITE_URL ?? 'https://suufiaane.vercel.app',
   ogImage: '/og-card.png',
   locale: 'fr_FR',
   twitterHandle: '@suufiaane',
